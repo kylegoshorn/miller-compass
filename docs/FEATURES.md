@@ -15,6 +15,6 @@
 | PLCs and school library | Partial; authorization and copying tested | Groups, rotating private invitations, three roles, versioned instructional shares, independent private copies, meeting notes and action plans. Opt-in aggregate results suppress small groups. Shared folder coauthoring is planned. |
 | Parent reports | Partial; student-scoped queries tested | Selected date range, sections, evidence counts, teaching notes, saved templates, print/PDF and CSV. Batch, direct PDF and XLSX exports are planned. |
 | Administrator | Partial | Verified account approval/disable, audit of decisions, teacher/class/session counts. Monitoring, announcements, reports of issues and privileged-access workflows are planned. |
-| Independent hosting | Partial | Dedicated Miller Compass project in the Degenrates Vercel team. The dedicated Free school Supabase project is connected and migrated. |
+| Independent hosting | Deployed and verified | Dedicated Miller Compass project in the Degenrates Vercel team. The dedicated Free school Supabase project is connected and migrated. The public faculty demonstration is verified on the canonical site. |
 | Real-student pilot | Planned | School approval, retention and deletion, backup restore, device checks, real hosted Auth/Realtime validation and multi-classroom load tests. |
-| Fictional demonstration | Implemented | Three periods, four units, 17 CFUs, independent browser workspaces, five simulated scenarios, multi-device faculty rooms, 10-step tour and report exports. |
+| Fictional demonstration | Browser-tested; hosted faculty flow verified | Three periods, four units, 17 CFUs, independent browser workspaces, five simulated scenarios, multi-device faculty rooms, 10-step tour and report exports. |

@@ -311,20 +311,24 @@ export async function auth(req: NextRequest, p: Payload) {
     } else {
       const client = await hostedTeacher();
       await client.auth.resetPasswordForEmail(email, {
-        redirectTo: origin(req) + "/confirm",
+        redirectTo: origin(req) + "/recover",
       });
     }
     return { ok: true };
   }
   if (op === "confirm") {
-    const { token_hash, type } = z
+    const { token_hash, code, type } = z
       .object({
-        token_hash: z.string().min(16).max(512),
+        token_hash: z.string().min(16).max(512).nullish(),
+        code: z.string().min(16).max(2048).nullish(),
         type: z.enum(["signup", "email", "recovery"]),
       })
       .parse(p);
+    if (Boolean(token_hash) === Boolean(code))
+      throw new Notice("Open a valid verification or recovery email.");
     const pw = type === "recovery" ? password.parse(p.password) : undefined;
     if (local) {
+      if (!token_hash) throw new Notice("Use the local practice link.");
       const { finishLink } = await import("../scripts/practice-db.mjs");
       try {
         await finishLink(
@@ -338,7 +342,9 @@ export async function auth(req: NextRequest, p: Payload) {
       }
     } else {
       const client = await hostedTeacher();
-      const { error } = await client.auth.verifyOtp({ type, token_hash });
+      const { error } = code
+        ? await client.auth.exchangeCodeForSession(code)
+        : await client.auth.verifyOtp({ type, token_hash: token_hash! });
       if (error) throw new Notice("This link is invalid or has expired.");
       if (pw) {
         const { error: update } = await client.auth.updateUser({

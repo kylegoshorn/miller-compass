@@ -1,5 +1,11 @@
 # Testing checklist
 
+## Verified on December 3, 2026
+
+The production build and type check passed. Fifteen database tests and five Chromium browser tests cover the invitation gate, one-time administrator setup, classroom workflows, demo isolation, report exports, PLC permissions and suppression. An additional live test on the canonical Vercel site ran a faculty lobby with three independent cookie jars. It verified the eligible roster, duplicate prevention, submitted answers, withholding and release, session analysis, a second lobby and reset. The security advisor reported informational findings for private tables that deliberately have RLS with no direct-read policies. All 28 application tables have RLS enabled.
+
+Supabase’s live Auth settings have email/password enabled, email confirmation required, anonymous Auth disabled and Google disabled pending configuration. Hosted Google consent, identity linking, confirmation email delivery and password recovery require a school mailbox and provider setup. Use fictional participant identities until pilot approval.
+
 ## Repeatable local checks
 
 Run `npm ci`, `npm run typecheck`, `npm test` and `npm run build` with Node 24. Install Chromium for Playwright, then run `npm run test:browser`. To use an installed browser, set `CHROMIUM_PATH` to its executable. Browser tests start the production build on loopback port 3198 with a fresh temporary database. They exercise fictional credentials and records only.

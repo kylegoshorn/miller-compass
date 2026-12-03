@@ -9,10 +9,12 @@ export function AuthScreen({
   confirm = false,
   initialMode = "signin",
   googleRetry = false,
+  passwordRecovery = false,
 }: {
   confirm?: boolean;
   initialMode?: string;
   googleRetry?: boolean;
+  passwordRecovery?: boolean;
 }) {
   const [mode, setMode] = useState(confirm ? "confirm" : initialMode),
     [practice, setPractice] = useState(false),
@@ -20,15 +22,16 @@ export function AuthScreen({
     [error, setError] = useState(""),
     [link, setLink] = useState(""),
     [busy, setBusy] = useState(false),
-    [recovery, setRecovery] = useState(false);
+    [recovery, setRecovery] = useState(passwordRecovery);
   useEffect(() => {
     api<{ practice: boolean }>("mode", {})
       .then((v) => setPractice(v.practice))
       .catch(() => {});
     setRecovery(
-      new URLSearchParams(location.search).get("type") === "recovery",
+      passwordRecovery ||
+        new URLSearchParams(location.search).get("type") === "recovery",
     );
-  }, []);
+  }, [passwordRecovery]);
   const change = (m: string) => {
     setMode(m);
     setError("");
@@ -48,6 +51,7 @@ export function AuthScreen({
               token_hash: new URLSearchParams(location.search).get(
                 "token_hash",
               ),
+              code: new URLSearchParams(location.search).get("code"),
               type: recovery
                 ? "recovery"
                 : new URLSearchParams(location.search).get("type") || "signup",
@@ -70,7 +74,7 @@ export function AuthScreen({
             ? "If this address is registered, a recovery link is available in your inbox."
             : recovery
               ? "Your password has been updated. You can sign in."
-              : "Your email is verified. Your administrator can now approve your account.",
+              : "Your email is verified. Open your workspace to check your approval status.",
       );
     } catch (e) {
       setError(message(e));
@@ -169,6 +173,11 @@ export function AuthScreen({
             <p className="notice" role="status">
               {feedback}
             </p>
+          )}
+          {mode === "confirm" && feedback && (
+            <Link className="textlink" href="/workspace">
+              Open teacher workspace
+            </Link>
           )}
           {link && (
             <Link className="textlink" href={link}>

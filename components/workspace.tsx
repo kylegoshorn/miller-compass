@@ -318,26 +318,31 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                 </div>
               )}
               {(section === "Dashboard" || section === "Launch CFU") && (
-                <div className="grid2 demoModes">
-                  <a className="panel modeCard" href="/demo/simulated">
-                    <Radio size={23} />
-                    <h3>Simulated Classroom</h3>
-                    <p>
-                      Run a timed CFU with fictional students who join and
-                      respond automatically.
-                    </p>
-                    <b>Choose a scenario →</b>
-                  </a>
-                  <a className="panel modeCard" href="/demo/faculty">
-                    <UsersRound size={23} />
-                    <h3>Interactive Classroom</h3>
-                    <p>
-                      Invite colleagues by QR code. Build an empty roster
-                      together using fictional identities.
-                    </p>
-                    <b>Open the faculty lobby →</b>
-                  </a>
-                </div>
+                <>
+                  <div className="grid2 demoModes">
+                    <a className="panel modeCard" href="/demo/simulated">
+                      <Radio size={23} />
+                      <h3>Simulated Classroom</h3>
+                      <p>
+                        Run a timed CFU with fictional students who join and
+                        respond automatically.
+                      </p>
+                      <b>Choose a scenario →</b>
+                    </a>
+                    <a className="panel modeCard" href="/demo/faculty">
+                      <UsersRound size={23} />
+                      <h3>Interactive Classroom</h3>
+                      <p>
+                        Invite colleagues by QR code. Build an empty roster
+                        together using fictional identities.
+                      </p>
+                      <b>Open the faculty lobby →</b>
+                    </a>
+                  </div>
+                  <Link className="textlink" href="/demo/join">
+                    Join a faculty demo with a code
+                  </Link>
+                </>
               )}
             </section>
           )}

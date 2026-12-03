@@ -86,10 +86,21 @@ export function compareMatched(
 ) {
   const b = rows.filter((r) => r.session === before || r.version === before),
     a = rows.filter((r) => r.session === after || r.version === after);
-  const scoreable = (r: Evidence) => !r.skipped && r.correct !== null;
   const key = (r: Evidence) => r.student + "|" + r.index;
-  const later = new Map(a.filter(scoreable).map((r) => [key(r), r]));
-  const pairs = b.filter((r) => scoreable(r) && later.has(key(r)));
+  function firstScored(attempts: Evidence[]) {
+    const first = new Map<string, Evidence>();
+    for (const row of attempts) {
+      if (row.skipped || row.correct === null) continue;
+      const id = key(row);
+      const previous = first.get(id);
+      if (!previous || row.ordinal < previous.ordinal) first.set(id, row);
+    }
+    return first;
+  }
+  const later = firstScored(a);
+  const pairs = [...firstScored(b).values()].filter((row) =>
+    later.has(key(row)),
+  );
   return {
     before: summary(pairs),
     after: summary(pairs.map((r) => later.get(key(r))!)),
