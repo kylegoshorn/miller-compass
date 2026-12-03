@@ -2,7 +2,7 @@
 
 **Guiding instruction. Growing students.**
 
-Miller Compass is an independent formative assessment workspace designed for Noblesville East Middle School. Teachers can prepare a check once, run it across periods and use response evidence to choose the next instructional step.
+Miller Compass is a workspace for checks for understanding (CFUs) at Noblesville East Middle School. Teachers can prepare a CFU once, run it across periods and use the responses to decide whether to reteach, check again or move on.
 
 ## Try it
 
@@ -21,7 +21,7 @@ npm run practice
 
 Open `http://127.0.0.1:3000`. Register the invited address `teacher@school.test` with a password of at least 12 characters. Open the fictional email link and verify the address. In another browser profile, sign in as `admin@school.test` with `Compass-Practice-26!` and approve that teacher under **Administrator**. These fixture credentials work only in the local rehearsal.
 
-Create a school year and class, open **My Curriculum → Create assessment**, and choose **Use the five-question example** or write your own. Publish, choose **Launch CFU**, and open the lobby. On the same computer, open the student join link in a separate private window. Scanning a loopback URL on a separate device requires a connected hosted environment. Use fictional names.
+Create a school year and class, open **My Curriculum → Create a CFU**, and choose **Use the five-question example** or write your own. Publish, choose **Launch CFU**, and open the lobby. On the same computer, open the student join link in a separate private window. Scanning a loopback URL on a separate device requires a connected hosted environment. Use fictional names.
 
 ## Stack
 

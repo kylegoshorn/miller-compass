@@ -40,7 +40,7 @@ export default function Projector() {
                 <span>
                   Question {(r.index ?? 0) + 1} of {r.total}
                 </span>
-                <Timer room={r} offset={offset} />
+                <Timer room={r} offset={offset} projector />
               </div>
               <h1>{r.question?.prompt}</h1>
               {r.result ? (

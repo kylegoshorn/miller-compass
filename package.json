@@ -1,7 +1,7 @@
 {
   "name": "miller-compass",
   "version": "0.1.0",
-  "description": "Private formative assessment workspace for NEMS teachers",
+  "description": "A workspace for NEMS teachers to create and run checks for understanding",
   "scripts": {
     "dev": "next dev",
     "practice": "node scripts/practice.mjs",

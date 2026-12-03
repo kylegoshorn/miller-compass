@@ -71,9 +71,9 @@ export function CommonResults({
   }
   return (
     <section className="panel fields">
-      <h3>Common formative assessment</h3>
+      <h3>Common CFU results</h3>
       <label>
-        Shared assessment version
+        Shared CFU version
         <select value={share} onChange={(e) => choose(e.target.value)}>
           {shares.map((s) => (
             <option key={s.id} value={s.id}>

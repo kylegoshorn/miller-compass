@@ -5,6 +5,7 @@ import { Top, Back } from "./brand";
 import { api, message } from "@/lib/client";
 import { type LiveDemoView } from "@/lib/demo-room";
 import { JoinCode, Results } from "./live-parts";
+import { QuestionCountdown } from "./question-countdown";
 export function FacultyRoom({
   participant = false,
 }: {
@@ -271,14 +272,18 @@ export function FacultyRoom({
             )}
             {v.question && (
               <section className="panel stack">
-                <div className="between">
+                <div
+                  className={
+                    !host && v.phase === "question"
+                      ? "between studentQuestionHeader"
+                      : "between"
+                  }
+                >
                   <span className="kicker">Question {v.index + 1} of 5</span>
-                  <span className="status">
-                    {v.phase === "question"
-                      ? Math.max(0, Math.ceil((v.deadline - clock) / 1000)) +
-                        "s remaining"
-                      : "Question closed"}
-                  </span>
+                  <QuestionCountdown
+                    remainingMs={v.deadline - clock}
+                    closed={v.phase !== "question"}
+                  />
                 </div>
                 <h2>{v.question.prompt}</h2>
                 {v.result ? (

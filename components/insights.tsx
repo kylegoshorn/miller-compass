@@ -93,7 +93,7 @@ export function Insights({
   return (
     <div className="stack">
       {!cid ? (
-        <p className="panel">Create a class to view its assessment evidence.</p>
+        <p className="panel">Create a class to see its CFU results.</p>
       ) : (
         <>
           <section className="panel fields">
@@ -137,7 +137,7 @@ export function Insights({
                     <option value="lesson">Lesson</option>
                     <option value="unit">Unit</option>
                     <option value="standard">Learning standard</option>
-                    <option value="title">Assessment</option>
+                    <option value="title">CFU</option>
                   </select>
                 </label>
                 <label>

@@ -46,7 +46,7 @@ const nav = [
   ["NEMS Shared Library", LibraryBig],
   ["Settings", Settings],
 ] as const;
-type Section = (typeof nav)[number][0] | "Administrator" | "Assessment builder";
+type Section = (typeof nav)[number][0] | "Administrator" | "CFU builder";
 type Edit = { id?: string; initial?: Draft; stamp?: string };
 export function Workspace({ demo = false }: { demo?: boolean }) {
   const [step, setStep] = useState<number | null>(null);
@@ -91,7 +91,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
     setSection(s);
     setNotice("");
     setError("");
-    if (s !== "Assessment builder")
+    if (s !== "CFU builder")
       history.replaceState(null, "", "#" + encodeURIComponent(s));
     window.scrollTo(0, 0);
   }
@@ -104,7 +104,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
         );
         setEdit({ id, initial: a.draft, stamp: a.updated_at });
       } else setEdit({});
-      go("Assessment builder");
+      go("CFU builder");
     } catch (e) {
       setError(message(e));
     }
@@ -304,7 +304,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                         } else {
                           setStep(step + 1);
                           const dest = tour[step + 1][1];
-                          if (dest === "Assessment builder") void openBuilder();
+                          if (dest === "CFU builder") void openBuilder();
                           else go(dest);
                         }
                       }}
@@ -365,7 +365,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                     {!classes.length
                       ? "Create a school year and name your class periods. Your students can build the roster when they join."
                       : !published.length
-                        ? "Create your questions and choose a time limit for each. Publish once to use the assessment in every period."
+                        ? "Create your questions and choose a time limit for each. Publish once to use the CFU in every period."
                         : "Open your first lobby. Students can scan the QR code or enter the six-digit code."}
                   </p>
                   <div>
@@ -382,7 +382,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                       {!classes.length
                         ? "Set up my classes"
                         : !published.length
-                          ? "Create an assessment"
+                          ? "Create a CFU"
                           : "Open a lobby"}{" "}
                       <ArrowRight size={14} />
                     </button>
@@ -466,7 +466,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
           {section === "My Classes" && (
             <Classes data={data} refresh={refresh} demo={demo} />
           )}
-          {section === "Assessment builder" && (
+          {section === "CFU builder" && (
             <Builder
               {...edit}
               onSaved={() => {
@@ -474,7 +474,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                   .then(() => {
                     go("My Curriculum");
                     setNotice(
-                      "Assessment saved. Published versions are available in Launch CFU.",
+                      "CFU saved. Published versions are available in Launch CFU.",
                     );
                   })
                   .catch((e) => setError(message(e)));
@@ -489,7 +489,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
               refresh={refresh}
               fromQuestions={(draft) => {
                 setEdit({ initial: draft });
-                go("Assessment builder");
+                go("CFU builder");
               }}
             />
           )}
@@ -536,10 +536,10 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                   </select>
                 </label>
                 <label>
-                  Published assessment
+                  Published CFU
                   <select name="version_id" required defaultValue="">
                     <option value="" disabled>
-                      Choose an assessment
+                      Choose a CFU
                     </option>
                     {published.map((a) => (
                       <option key={a.id} value={a.version!}>
@@ -562,7 +562,7 @@ export function Workspace({ demo = false }: { demo?: boolean }) {
                     type="button"
                     onClick={() => openBuilder()}
                   >
-                    Create your first assessment
+                    Create your first CFU
                   </button>
                 )}
                 {!classes.length && (

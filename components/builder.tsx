@@ -71,7 +71,7 @@ export function Builder({
     <div className="stack">
       <div className="panel fields">
         <div className="between">
-          <h3>Assessment details</h3>
+          <h3>CFU details</h3>
           {!id && d.title === "" && (
             <button
               className="chipbtn"
@@ -85,7 +85,7 @@ export function Builder({
           )}
         </div>
         <label>
-          Assessment title
+          CFU title
           <input
             value={d.title}
             onChange={(e) => field("title", e.target.value)}
@@ -393,7 +393,7 @@ export function Builder({
           disabled={busy}
           onClick={() => save(true)}
         >
-          <Check size={16} /> Publish assessment
+          <Check size={16} /> Publish CFU
         </button>
         <button
           className="button outline"

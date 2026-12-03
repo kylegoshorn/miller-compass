@@ -101,7 +101,7 @@ const gateway = () =>
 function safeError(err: { message: string; code?: string }) {
   if (err.code === "P0001")
     return new Notice(
-      err.message,
+      err.message.replace(/\bassessment\b/g, "CFU"),
       /approval required|sign-in required|Administrator access required|Approved teacher/.test(
         err.message,
       )

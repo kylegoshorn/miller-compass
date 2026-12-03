@@ -169,7 +169,7 @@ export function LearningTrends({
         <h3>Before and after reteaching</h3>
         <div className="grid2">
           <label>
-            Original assessment
+            Original CFU
             <select value={before} onChange={(e) => setBefore(e.target.value)}>
               <option value="">Choose</option>
               {sessions.map((v) => (
@@ -180,7 +180,7 @@ export function LearningTrends({
             </select>
           </label>
           <label>
-            Follow-up assessment
+            Follow-up CFU
             <select value={after} onChange={(e) => setAfter(e.target.value)}>
               <option value="">Choose</option>
               {sessions
@@ -210,7 +210,7 @@ export function LearningTrends({
       <section className="panel fields">
         <h3>Compare my class periods</h3>
         <p>
-          Compare the original assessment selected above with the same published
+          Compare the original CFU selected above with the same published
           version in another class.
         </p>
         <label>

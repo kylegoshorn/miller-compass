@@ -7,11 +7,11 @@ export const tour = [
   [
     "Organize curriculum",
     "My Curriculum",
-    "Open a unit folder, then a lesson. File one assessment here and reuse it with several periods.",
+    "Open a unit folder, then a lesson. File one CFU here and reuse it with several periods.",
   ],
   [
     "Create a CFU",
-    "Assessment builder",
+    "CFU builder",
     "Choose a question type, mark its answer, and set its timer. Publish when the questions are ready.",
   ],
   [
@@ -47,6 +47,6 @@ export const tour = [
   [
     "Plan with a PLC",
     "My PLCs",
-    "Open Seventh-grade mathematics. Explore the common assessment results and read the intervention plan and meeting record.",
+    "Open Seventh-grade mathematics. Explore results from the common CFU and read the intervention plan and meeting record.",
   ],
 ] as const;

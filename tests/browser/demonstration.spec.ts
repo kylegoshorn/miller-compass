@@ -24,6 +24,8 @@ test("the example workspace includes the term, evidence, exports, PLC and an opt
   await expect(
     page.getByRole("button", { name: "Integers and Rational Numbers" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.getByLabel("CFU title")).toBeVisible();
   await page.getByRole("button", { name: "Exit tour" }).click();
   await page.getByRole("button", { name: "Student Analytics" }).click();
   await expect(page.getByText(/matched question pairs/)).toBeVisible();
@@ -44,7 +46,7 @@ test("the example workspace includes the term, evidence, exports, PLC and an opt
   expect((await getCsv).suggestedFilename()).toMatch(/csv$/);
   await page.goto("/demo#My%20PLCs");
   await expect(
-    page.getByRole("heading", { name: "Common formative assessment" }),
+    page.getByRole("heading", { name: "Common CFU results" }),
   ).toBeVisible();
   await expect(page.getByText(/3 teachers · 3 classes/)).toHaveCount(5);
   await expect(page.getByText(/PLC meeting ·/)).toBeVisible();
@@ -90,6 +92,8 @@ test("independent faculty presenters and devices can run first and returning QR 
   await student.getByRole("button", { name: "3x + 12", exact: true }).click();
   await student.getByRole("button", { name: "Submit answer" }).click();
   await expect(student.getByText("Answer submitted")).toBeVisible();
+  await expect(student.getByRole("timer")).toBeVisible();
+  await expect(host.getByRole("timer")).toBeVisible();
   await student.reload();
   await expect(student.getByText("Answer submitted")).toBeVisible();
   await host.getByRole("button", { name: "Close question" }).click();
@@ -118,6 +122,54 @@ test("independent faculty presenters and devices can run first and returning QR 
   await other.close();
   await student.close();
   await second.close();
+});
+test("the countdown stays readable on a phone and projector through pause, extension and expiry", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.clock.install({ time: new Date("2026-12-03T15:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-12-03T15:00:01Z"));
+  await page.goto("/demo/simulated?view=student");
+  const timer = page.getByRole("timer");
+  const digitSize = () =>
+    timer.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  await expect(timer).toHaveText("0:30");
+  await expect(timer).toHaveAttribute("aria-live", "off");
+  expect(await digitSize()).toBeGreaterThanOrEqual(32);
+  await page
+    .getByRole("button", { name: "Submit sample answer" })
+    .scrollIntoViewIfNeeded();
+  await expect(timer).toBeInViewport({ ratio: 1 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+
+  await page.getByRole("button", { name: "Teacher view" }).click();
+  await page.getByRole("button", { name: "Pause timer" }).click();
+  await expect(page.getByRole("status")).toHaveText("Paused");
+  await page.clock.fastForward(15000);
+  await expect(timer).toHaveText("0:30");
+  const extend = page.getByRole("button", { name: "Add 15 seconds" });
+  await extend.click();
+  await extend.click();
+  await expect(timer).toHaveText("1:00");
+  await page.getByRole("button", { name: "Resume timer" }).click();
+
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.getByRole("button", { name: "Projector view" }).click();
+  expect(await digitSize()).toBeGreaterThanOrEqual(64);
+  await page.clock.fastForward(50000);
+  await expect(timer).toHaveText("0:10");
+  await expect(page.getByRole("status")).toHaveText("Ending soon");
+  await page.getByRole("button", { name: "Use dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.clock.fastForward(9000);
+  await expect(timer).toHaveAccessibleName("1 second remaining");
+  await page.clock.fastForward(1000);
+  await expect(page.getByRole("status")).toHaveText("Question closed");
+  await expect(timer).toHaveCount(0);
 });
 test("the five simulation scenarios use the same response and participation rules", async ({
   page,

@@ -788,9 +788,61 @@ details p {
   border: 2px solid var(--ochre);
   padding: 12px;
 }
-.clock {
-  font-variant-numeric: tabular-nums;
+.questionCountdown {
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.15rem;
+  padding: 0.45em 0.75em;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.countdownLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--muted);
+  font-size: 0.875em;
   font-weight: 700;
+}
+.questionCountdown time {
+  min-width: 4ch;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.questionCountdown[data-ending-soon] {
+  border-inline-start-color: var(--warning);
+  background: var(--yellowbg);
+}
+.questionCountdown[data-ending-soon] .countdownLabel {
+  color: var(--warning);
+}
+.questionCountdown[data-projector] {
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
+}
+.questionCountdown[data-projector] time {
+  font-size: clamp(3rem, 6vw, 6rem);
+}
+@media (max-width: 700px) and (min-height: 420px) {
+  .studentQuestionHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-self: start;
+    background: var(--surface);
+  }
+  .widepage > .studentQuestionHeader {
+    background: var(--paper);
+  }
+  .answerpick {
+    scroll-margin-block-start: 6rem;
+  }
 }
 .scroll {
   overflow: auto;

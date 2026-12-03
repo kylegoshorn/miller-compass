@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Room } from "@/lib/model";
 import { api, ApiError, message } from "@/lib/client";
+import { QuestionCountdown } from "./question-countdown";
 type Area = "room" | "guest" | "screen";
 export function useRoom(area: Area, identifier: string, enabled = true) {
   const [data, setData] = useState<Room | null>(null),
@@ -124,24 +125,31 @@ export function useRoom(area: Area, identifier: string, enabled = true) {
   }, [area, enabled, topic, data?.ended, fetchState]);
   return { data, err, refresh: fetchState, offset };
 }
-export function Timer({ room, offset }: { room: Room; offset: number }) {
-  const [now, setNow] = useState(Date.now());
+export function Timer({
+  room,
+  offset,
+  projector = false,
+}: {
+  room: Room;
+  offset: number;
+  projector?: boolean;
+}) {
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
+    if (room.closed || room.pause_ms != null || !room.deadline) return;
+    setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(t);
-  }, []);
-  if (room.closed) return <span className="clock">Question closed</span>;
-  if (room.pause_ms != null)
-    return (
-      <span className="clock">Paused · {Math.ceil(room.pause_ms / 1000)}s</span>
-    );
+  }, [room.deadline, room.pause_ms, room.closed]);
+  const remainingMs =
+    room.pause_ms ??
+    (room.deadline ? Date.parse(room.deadline) - now - offset : 0);
   return (
-    <span className="clock">
-      {Math.max(
-        0,
-        Math.ceil((Date.parse(room.deadline || "") - now - offset) / 1000),
-      )}
-      s remaining
-    </span>
+    <QuestionCountdown
+      remainingMs={remainingMs}
+      paused={room.pause_ms != null}
+      closed={room.closed}
+      projector={projector}
+    />
   );
 }

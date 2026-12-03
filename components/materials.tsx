@@ -127,7 +127,7 @@ export function Materials({ bank, data, edit, refresh, fromQuestions }: Props) {
                   value={target}
                   onChange={(e) => setTarget(e.target.value)}
                 >
-                  <option value="">New assessment</option>
+                  <option value="">New CFU</option>
                   {data.assessments.map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.title}
@@ -139,7 +139,7 @@ export function Materials({ bank, data, edit, refresh, fromQuestions }: Props) {
           </section>
           <div className="panel">
             {!items.length && (
-              <p>Create an assessment to start your question bank.</p>
+              <p>Create a CFU to start your question bank.</p>
             )}
             {items
               .filter(
@@ -198,14 +198,14 @@ export function Materials({ bank, data, edit, refresh, fromQuestions }: Props) {
         <>
           <div className="between">
             <button className="button gold" onClick={() => edit()}>
-              <Plus size={16} /> Create assessment
+              <Plus size={16} /> Create a CFU
             </button>
             <label className="field">
-              Search assessments
+              Search CFUs
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Assessment title"
+                placeholder="CFU title"
               />
             </label>
           </div>
@@ -327,10 +327,10 @@ export function Materials({ bank, data, edit, refresh, fromQuestions }: Props) {
             )}
           </section>
           <section className="panel">
-            <h3>Assessments</h3>
+            <h3>CFUs</h3>
             {!rows.length && (
               <p className="muted">
-                There are no assessments in this view yet.
+                No CFUs in this view yet.
               </p>
             )}
             {rows.map((a) => (

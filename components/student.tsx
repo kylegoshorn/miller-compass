@@ -225,7 +225,13 @@ export function Student() {
           </div>
         ) : r ? (
           <section className="panel stack">
-            <div className="between">
+            <div
+              className={
+                r.attempt && !r.closed
+                  ? "between studentQuestionHeader"
+                  : "between"
+              }
+            >
               <span className="status joined">{r.name}</span>
               {r.attempt && <Timer room={r} offset={offset} />}
             </div>

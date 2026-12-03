@@ -5,7 +5,8 @@ import "@fontsource/baskervville/latin-400-italic.css";
 import "./styles.css";
 export const metadata: Metadata = {
   title: { default: "Miller Compass", template: "%s · Miller Compass" },
-  description: "A formative assessment workspace for NEMS teachers.",
+  description:
+    "Create and run checks for understanding (CFUs) at Noblesville East Middle School.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({

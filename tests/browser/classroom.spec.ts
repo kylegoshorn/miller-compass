@@ -49,12 +49,12 @@ test("a teacher runs a five-question classroom check and reuses its roster", asy
   await teacher.getByRole("button", { name: "Create classes" }).click();
   await expect(teacher.getByText("0 rostered")).toBeVisible();
   await teacher.getByRole("button", { name: "My Curriculum" }).click();
-  await teacher.getByRole("button", { name: "Create assessment" }).click();
+  await teacher.getByRole("button", { name: "Create a CFU" }).click();
   await teacher
     .getByRole("button", { name: "Use the five-question example" })
     .click();
   await teacher.getByLabel("Question timer (seconds)").fill("12");
-  await teacher.getByRole("button", { name: "Publish assessment" }).click();
+  await teacher.getByRole("button", { name: "Publish CFU" }).click();
   await expect(teacher.getByText(/Published v1/)).toBeVisible();
   async function openRoom() {
     await teacher
@@ -65,7 +65,7 @@ test("a teacher runs a five-question classroom check and reuses its roster", asy
       .getByLabel("Class period")
       .selectOption({ label: "Period 2 · 2026–2027" });
     await teacher
-      .getByLabel("Published assessment")
+      .getByLabel("Published CFU")
       .selectOption({ label: "The distributive property · v1" });
     await teacher.getByRole("button", { name: "Open live lobby" }).click();
     await expect(
@@ -96,6 +96,11 @@ test("a teacher runs a five-question classroom check and reuses its roster", asy
   ).toBeVisible();
   await expect(projector.getByText("Ari F.")).toHaveCount(0);
   await teacher.getByRole("button", { name: "Launch first question" }).click();
+  await Promise.all(
+    [student, projector, teacher].map((view) =>
+      expect(view.getByRole("timer")).toBeVisible(),
+    ),
+  );
   await student.getByRole("button", { name: /3x \+ 12/ }).click();
   await student.getByRole("button", { name: "Submit answer" }).click();
   await expect(student.getByText("Answer submitted")).toBeVisible();
@@ -104,6 +109,9 @@ test("a teacher runs a five-question classroom check and reuses its roster", asy
   await expect(
     teacher.getByRole("button", { name: "Release class results" }),
   ).toBeVisible({ timeout: 20000 });
+  await expect(
+    student.getByRole("status").filter({ hasText: "Question closed" }),
+  ).toBeVisible();
   await expect(projector.getByText("Correct", { exact: true })).toHaveCount(0);
   await teacher.getByRole("button", { name: "Release class results" }).click();
   await expect(projector.getByText("Correct", { exact: true })).toBeVisible();

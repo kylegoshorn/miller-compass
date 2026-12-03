@@ -36,9 +36,9 @@ export default function Home() {
                 <em>Growing students.</em>
               </h1>
               <p className="intro">
-                See what students understand during a lesson. Decide when to
-                reteach, check again, or move on, and follow their growth
-                throughout the year.
+                Use a quick check for understanding (CFU) during a lesson to see
+                what students have learned. Decide when to reteach, check again,
+                or move on, and follow their growth throughout the year.
               </p>
               <div className="actions heroActions">
                 <Link className="button gold" href="/demo">

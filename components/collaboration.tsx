@@ -156,8 +156,8 @@ export function Collaboration({
           <section className="panel fields">
             <h3>
               {library
-                ? "Shared school assessments"
-                : member?.name + " · shared assessments"}
+                ? "Schoolwide CFUs"
+                : member?.name + " · shared CFUs"}
             </h3>
             <p className="muted">
               Shared versions include instructional material. A personal copy
@@ -176,12 +176,12 @@ export function Collaboration({
                         op: "share",
                         version: new FormData(e.currentTarget).get("version"),
                       },
-                      "Assessment version shared.",
+                      "CFU version shared.",
                     );
                   }}
                 >
                   <label>
-                    Share a published assessment
+                    Share a published CFU
                     <select name="version" defaultValue="" required>
                       <option value="" disabled>
                         Choose a version
@@ -211,7 +211,7 @@ export function Collaboration({
               />
             </label>
             {!d.shares.length && (
-              <p className="muted">No assessments have been shared here yet.</p>
+              <p className="muted">No CFUs have been shared here yet.</p>
             )}
             {d.shares
               .filter((v) =>

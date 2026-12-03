@@ -231,7 +231,7 @@ export function exampleApi(area: string, input: unknown): unknown {
   };
   const draft = (id?: string) => {
     const a = s.drafts.find((v) => v.id === id);
-    if (!a) throw Error("Choose a sample assessment.");
+    if (!a) throw Error("Choose a sample CFU.");
     return a;
   };
   if (area === "mode") return { practice: false };
@@ -298,7 +298,7 @@ export function exampleApi(area: string, input: unknown): unknown {
     if (op === "save" || op === "publish" || op === "duplicate") {
       const old = p.id ? draft(p.id) : undefined;
       const d = structuredClone(op === "duplicate" ? old!.draft : p.draft!);
-      if (!d.title.trim()) throw Error("Give the assessment a title.");
+      if (!d.title.trim()) throw Error("Give the CFU a title.");
       if (
         op === "publish" &&
         (!d.questions.length ||
@@ -493,7 +493,7 @@ export function exampleApi(area: string, input: unknown): unknown {
   }
   if (area === "common") {
     const a = assessments.find((a) => a.id === p.share);
-    if (!a) throw Error("Choose a common assessment.");
+    if (!a) throw Error("Choose a common CFU.");
     if (op === "material") return a.draft;
     if (op === "summary") {
       const rows = [0, 3, 4].flatMap((i) =>

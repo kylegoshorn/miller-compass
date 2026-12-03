@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Top, Back } from "./brand";
 import { Results } from "./live-parts";
+import { QuestionCountdown } from "./question-countdown";
 import {
   sampleDraft,
   type Result,
@@ -171,13 +172,21 @@ export function Demo() {
             })}
           </div>
         )}
-        <div className="between">
+        <div
+          className={
+            role === "Student" && phase === "question"
+              ? "between studentQuestionHeader"
+              : "between"
+          }
+        >
           <span className="kicker">{label}</span>
-          {phase === "question" && (
-            <span className="status wait">
-              {paused !== null ? "Paused · " : ""}
-              {Math.max(0, Math.ceil((paused ?? end - now) / 1000))}s remaining
-            </span>
+          {(phase === "question" || phase === "results") && (
+            <QuestionCountdown
+              remainingMs={paused ?? end - now}
+              paused={paused !== null}
+              closed={phase === "results"}
+              projector={role === "Projector"}
+            />
           )}
         </div>
         {phase === "lobby" && (

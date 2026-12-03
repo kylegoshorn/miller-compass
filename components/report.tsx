@@ -43,7 +43,7 @@ export function Report({ demo = false }: { demo?: boolean }) {
   function exportCsv() {
     if (!s || !d) return;
     const rows = [
-      ["Student", "Date", "Assessment", "Question", "Evidence"],
+      ["Student", "Date", "CFU", "Question", "Evidence"],
       ...d.rows.map((r) => [
         s.name,
         formatDate(r.at),
